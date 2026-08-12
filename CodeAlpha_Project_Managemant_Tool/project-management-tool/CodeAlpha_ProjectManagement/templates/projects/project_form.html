@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{% if project %}Edit Project{% else %}Create Project{% endif %}{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>{% if project %}Edit Project{% else %}Create Project{% endif %}</h1>
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Project Name</label>
+                {{ form.name }}
+            </div>
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">Description</label>
+                {{ form.description }}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                {% if project %}
+                    <a href="{% url 'project_detail' pk=project.pk %}" class="btn">Cancel</a>
+                {% else %}
+                    <a href="{% url 'project_list' %}" class="btn">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

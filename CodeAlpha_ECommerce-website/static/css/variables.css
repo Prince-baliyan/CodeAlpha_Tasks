@@ -1,0 +1,20 @@
+:root {
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --secondary: #ffffff;
+  --accent: #3b82f6;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-alt: #f9fafb;
+  --surface-muted: #f3f4f6;
+  --text: #111827;
+  --text-strong: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --radius: 1.2rem;
+  --radius-sm: 0.9rem;
+  --hero-overlay: rgba(255, 255, 255, 0.12);
+}

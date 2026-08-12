@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<div class="container task-detail" data-task-id="{{ task.pk }}">
+    <div class="header-actions">
+        <h1>{{ task.title }}</h1>
+        <div class="header-buttons">
+            <a href="{% url 'task_update' pk=task.pk %}" class="btn">Edit</a>
+            <a href="{% url 'kanban_board' project_pk=task.project.pk %}" class="btn btn-primary">Back to Board</a>
+        </div>
+    </div>
+    
+    <div class="card task-info">
+        <div class="task-info-grid">
+            <div class="info-item">
+                <span class="info-label">Status</span>
+                <span class="info-value">{{ task.get_status_display }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Priority</span>
+                <span class="info-value priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Assigned to</span>
+                <span class="info-value">{{ task.assigned_to|default:"Unassigned" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Due date</span>
+                <span class="info-value">{{ task.due_date|date:"M d, Y H:i"|default:"No due date" }}</span>
+            </div>
+            <div class="info-item full-width">
+                <span class="info-label">Project</span>
+                <span class="info-value"><a href="{% url 'project_detail' pk=task.project.pk %}">{{ task.project.name }}</a></span>
+            </div>
+        </div>
+        <div class="task-description">
+            <h3>Description</h3>
+            <p>{{ task.description|linebreaks }}</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Comments</h2>
+        <div class="comments">
+            {% for comment in comments %}
+                <div class="comment">
+                    <div class="comment-header">
+                        <strong>{{ comment.user.username }}</strong>
+                        <span class="comment-date">{{ comment.created_at|date:"M d, Y H:i" }}</span>
+                        {% if comment.user == request.user or is_project_owner %}
+                            <form method="post" action="{% url 'comment_delete' pk=comment.pk %}" style="display:inline;" onsubmit="return confirm('Delete this comment?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    <p>{{ comment.content|linebreaks }}</p>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <p>No comments yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <h3 class="form-title">Add Comment</h3>
+        <form method="post" action="{% url 'add_comment' task_pk=task.pk %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <textarea name="content" rows="3" placeholder="Write a comment..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Comment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

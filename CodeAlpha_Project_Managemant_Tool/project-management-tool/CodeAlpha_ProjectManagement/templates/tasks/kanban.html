@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.name }} - Kanban{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="header-actions">
+        <h1>{{ project.name }} - Kanban Board</h1>
+        <a href="{% url 'task_create' project_pk=project.pk %}" class="btn btn-primary">Add Task</a>
+    </div>
+    <div class="kanban-board" data-project-pk="{{ project.pk }}">
+        <div class="kanban-column">
+            <h3>To Do</h3>
+            <div class="task-list" data-status="todo">
+                {% for task in todo_tasks %}
+                    <div class="task-card" draggable="true" data-task-id="{{ task.id }}">
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|truncatewords:10 }}</p>
+                        <div class="task-meta">
+                            <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+                            <span class="due-date">{{ task.due_date|date:"M d, Y" }}</span>
+                        </div>
+                        <a href="{% url 'task_detail' pk=task.pk %}" class="btn">View</a>
+                    </div>
+                {% empty %}
+                    <p class="empty-column">No tasks</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="kanban-column">
+            <h3>In Progress</h3>
+            <div class="task-list" data-status="in_progress">
+                {% for task in in_progress_tasks %}
+                    <div class="task-card" draggable="true" data-task-id="{{ task.id }}">
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|truncatewords:10 }}</p>
+                        <div class="task-meta">
+                            <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+                            <span class="due-date">{{ task.due_date|date:"M d, Y" }}</span>
+                        </div>
+                        <a href="{% url 'task_detail' pk=task.pk %}" class="btn">View</a>
+                    </div>
+                {% empty %}
+                    <p class="empty-column">No tasks</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="kanban-column">
+            <h3>Completed</h3>
+            <div class="task-list" data-status="completed">
+                {% for task in done_tasks %}
+                    <div class="task-card" draggable="true" data-task-id="{{ task.id }}">
+                        <h4>{{ task.title }}</h4>
+                        <p>{{ task.description|truncatewords:10 }}</p>
+                        <div class="task-meta">
+                            <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+                            <span class="due-date">{{ task.due_date|date:"M d, Y" }}</span>
+                        </div>
+                        <a href="{% url 'task_detail' pk=task.pk %}" class="btn">View</a>
+                    </div>
+                {% empty %}
+                    <p class="empty-column">No tasks</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

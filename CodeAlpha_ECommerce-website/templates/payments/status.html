@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+        <div>
+          <h2 class="h4 fw-bold mb-2">Payment Status</h2>
+          <p class="text-muted mb-0">Order {{ order.order_number }} is currently marked as {{ status_badge }}.</p>
+        </div>
+        <span class="badge text-bg-primary">{{ status_badge }}</span>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-7">
+          <div class="small text-muted">
+            <div class="mb-2"><strong>Method:</strong> {{ payment_method_label }}</div>
+            <div class="mb-2"><strong>Amount:</strong> ₹{{ payment.amount }}</div>
+            <div class="mb-2"><strong>Transaction:</strong> {{ payment.transaction_id|default:'Pending' }}</div>
+            <div class="mb-2"><strong>Paid at:</strong> {{ payment.paid_at|date:'M d, Y H:i'|default:'Pending' }}</div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="d-grid gap-2">
+            <a href="{% url 'payments:initiate_online_payment' order.id %}" class="btn btn-outline-primary">Create Razorpay order</a>
+            <a href="{% url 'payments:retry_payment' order.id %}" class="btn btn-outline-secondary">Retry payment</a>
+            <a href="{% url 'payments:complete_payment' order.id %}" class="btn btn-success">Mark payment as successful</a>
+            <a href="{% url 'payments:fail_payment' order.id %}" class="btn btn-outline-danger">Simulate payment failure</a>
+            <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-outline-secondary">Back to order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cart | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Cart</p>
+      <h2>Your bag</h2>
+    </div>
+  </div>
+  {% if cart and cart.items.exists %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card-surface p-4">
+        {% for item in cart.items.all %}
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 py-3 border-bottom">
+          <div class="d-flex gap-3">
+            {% if item.product.images.exists %}
+            <img src="{{ item.product.images.first.image.url }}" alt="{{ item.product.name }}" style="width:90px;height:90px;object-fit:cover;border-radius:1rem;">
+            {% elif item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width:90px;height:90px;object-fit:cover;border-radius:1rem;">
+            {% else %}
+            <img src="{% static 'images/featured-1.svg' %}" alt="{{ item.product.name }}" style="width:90px;height:90px;object-fit:cover;border-radius:1rem;">
+            {% endif %}
+            <div>
+              <h3 class="h6 fw-bold">{{ item.product.name }}</h3>
+              <p class="text-muted small mb-2">{{ item.product.short_description|default:item.product.description }}</p>
+              <div class="d-flex gap-2 align-items-center">
+                <form class="d-flex align-items-center gap-2 qty-form" method="post" action="{% url 'cart:update_cart_item' item.id %}">
+                  {% csrf_token %}
+                  <button type="button" class="btn btn-outline-secondary btn-sm qty-adjust" data-step="-1">−</button>
+                  <input type="number" class="form-control form-control-sm text-center" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}" style="width:70px;">
+                  <button type="button" class="btn btn-outline-secondary btn-sm qty-adjust" data-step="1">+</button>
+                </form>
+                <a href="{% url 'cart:remove_cart_item' item.id %}" class="btn btn-link btn-sm text-danger">Remove</a>
+              </div>
+            </div>
+          </div>
+          <div class="fw-semibold">₹{{ item.get_total }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-surface p-4">
+        <h3 class="h6 fw-bold">Order Summary</h3>
+        <div class="d-flex justify-content-between mt-3"><span>Subtotal</span><strong>₹{{ subtotal }}</strong></div>
+        <div class="d-flex justify-content-between mt-2"><span>Discount</span><strong>₹{{ discount_amount }}</strong></div>
+        <div class="d-flex justify-content-between mt-2"><span>Tax</span><strong>₹{{ tax_amount }}</strong></div>
+        <div class="d-flex justify-content-between mt-2"><span>Shipping</span><strong>₹{{ shipping_charge }}</strong></div>
+        <hr>
+        <div class="d-flex justify-content-between"><span>Grand Total</span><strong>₹{{ grand_total }}</strong></div>
+        <a href="{% url 'orders:checkout' %}" class="btn btn-primary w-100 mt-4">Checkout</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  {% include 'components/empty_state.html' %}
+  {% endif %}
+</section>
+<script>
+  document.querySelectorAll('.qty-form').forEach((form) => {
+    const input = form.querySelector('input[name="quantity"]');
+    form.querySelectorAll('.qty-adjust').forEach((button) => {
+      button.addEventListener('click', () => {
+        const currentValue = parseInt(input.value || '1', 10);
+        const step = parseInt(button.dataset.step || '0', 10);
+        const nextValue = Math.max(0, currentValue + step);
+        input.value = String(nextValue);
+        form.submit();
+      });
+    });
+  });
+</script>
+{% endblock %}

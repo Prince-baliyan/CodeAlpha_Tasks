@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="h4 fw-bold mb-3">Checkout</h2>
+          <p class="text-muted">Secure checkout with flexible delivery and payment choices.</p>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                {{ form.shipping_name.label_tag }}
+                {{ form.shipping_name }}
+              </div>
+              <div class="col-md-6">
+                {{ form.shipping_phone.label_tag }}
+                {{ form.shipping_phone }}
+              </div>
+              <div class="col-md-12">
+                {{ form.shipping_email.label_tag }}
+                {{ form.shipping_email }}
+              </div>
+              <div class="col-md-12">
+                {{ form.shipping_address.label_tag }}
+                {{ form.shipping_address }}
+              </div>
+              <div class="col-md-4">
+                {{ form.shipping_city.label_tag }}
+                {{ form.shipping_city }}
+              </div>
+              <div class="col-md-4">
+                {{ form.shipping_state.label_tag }}
+                {{ form.shipping_state }}
+              </div>
+              <div class="col-md-4">
+                {{ form.shipping_postal_code.label_tag }}
+                {{ form.shipping_postal_code }}
+              </div>
+              <div class="col-md-12">
+                {{ form.shipping_country.label_tag }}
+                {{ form.shipping_country }}
+              </div>
+              <div class="col-md-12">
+                {{ form.billing_address.label_tag }}
+                {{ form.billing_address }}
+              </div>
+              <div class="col-md-4">
+                {{ form.billing_city.label_tag }}
+                {{ form.billing_city }}
+              </div>
+              <div class="col-md-4">
+                {{ form.billing_state.label_tag }}
+                {{ form.billing_state }}
+              </div>
+              <div class="col-md-4">
+                {{ form.billing_postal_code.label_tag }}
+                {{ form.billing_postal_code }}
+              </div>
+              <div class="col-md-12">
+                {{ form.billing_country.label_tag }}
+                {{ form.billing_country }}
+              </div>
+              <div class="col-md-6">
+                {{ form.shipping_method.label_tag }}
+                {{ form.shipping_method }}
+              </div>
+              <div class="col-md-6">
+                {{ form.payment_method.label_tag }}
+                {{ form.payment_method }}
+              </div>
+              <div class="col-md-12">
+                {{ form.coupon_code.label_tag }}
+                {{ form.coupon_code }}
+              </div>
+              <div class="col-md-12">
+                {{ form.order_notes.label_tag }}
+                {{ form.order_notes }}
+              </div>
+            </div>
+            <div class="alert alert-secondary border mt-4">
+              <strong>Payment note:</strong> Cash on delivery is enabled today. Online payment architecture is ready for Razorpay-style integration later.
+            </div>
+            <button class="btn btn-dark mt-4" type="submit">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h3 class="h5 fw-bold">Order Summary</h3>
+          {% for entry in checkout_items %}
+            <div class="d-flex gap-3 py-2 border-bottom">
+              {% if entry.product.images.exists %}
+                <img src="{{ entry.product.images.first.image.url }}" alt="{{ entry.product.name }}" style="width:64px;height:64px;object-fit:cover;border-radius:0.75rem;">
+              {% elif entry.product.image %}
+                <img src="{{ entry.product.image.url }}" alt="{{ entry.product.name }}" style="width:64px;height:64px;object-fit:cover;border-radius:0.75rem;">
+              {% else %}
+                <img src="{% static 'images/featured-1.svg' %}" alt="{{ entry.product.name }}" style="width:64px;height:64px;object-fit:cover;border-radius:0.75rem;">
+              {% endif %}
+              <div class="flex-grow-1">
+                <div class="fw-semibold">{{ entry.product.name }}</div>
+                <div class="text-muted small">₹{{ entry.product.get_sale_price }} × {{ entry.quantity }}</div>
+              </div>
+              <div class="fw-semibold">₹{{ entry.line_total }}</div>
+            </div>
+          {% empty %}
+            <p class="text-muted mb-0">No items in cart.</p>
+          {% endfor %}
+          <div class="d-flex justify-content-between mt-3">
+            <span>Subtotal</span>
+            <strong>₹{{ subtotal }}</strong>
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span>Discount</span>
+            <strong>₹{{ discount_amount }}</strong>
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span>Shipping</span>
+            <strong>₹{{ shipping_charge }}</strong>
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span>Tax</span>
+            <strong>₹{{ tax_amount }}</strong>
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span>Estimated delivery</span>
+            <strong>2–4 business days</strong>
+          </div>
+          <div class="d-flex justify-content-between mt-2">
+            <span>Final Amount</span>
+            <strong>₹{{ grand_total }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

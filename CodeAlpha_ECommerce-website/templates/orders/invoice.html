@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-4 p-lg-5">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        <div>
+          <p class="eyebrow mb-1">Invoice</p>
+          <h2 class="h4 fw-bold mb-1">Cartify</h2>
+          <p class="text-muted mb-0">Premium shopping experience</p>
+        </div>
+        <div class="text-end">
+          <div class="fw-semibold">Invoice #INV-{{ order.id }}</div>
+          <div class="text-muted small">Order #{{ order.order_number }}</div>
+          <div class="text-muted small">Date {{ order.created_at|date:'M d, Y' }}</div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="border rounded-3 p-3">
+            <h3 class="h6 fw-bold">Bill To</h3>
+            <div class="small text-muted mt-2">
+              <div>{{ order.shipping_name }}</div>
+              <div>{{ order.shipping_email }}</div>
+              <div>{{ order.shipping_address }}</div>
+              <div>{{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_postal_code }}</div>
+              <div>{{ order.shipping_country }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="border rounded-3 p-3">
+            <h3 class="h6 fw-bold">Payment Summary</h3>
+            <div class="small text-muted mt-2">
+              <div><strong>Payment method:</strong> {{ order.payment_method|title }}</div>
+              <div><strong>Payment status:</strong> {{ order.get_payment_status_display }}</div>
+              <div><strong>Shipping method:</strong> {{ order.shipping_method|title }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Discount</th>
+              <th>Tax</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order.items.all %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="rounded" style="width: 48px; height: 48px; object-fit: cover;">{% endif %}
+                  <span>{{ item.product.name }}</span>
+                </div>
+              </td>
+              <td>{{ item.quantity }}</td>
+              <td>₹{{ item.unit_price }}</td>
+              <td>₹{{ order.discount_amount }}</td>
+              <td>₹{{ order.tax_amount }}</td>
+              <td>₹{{ item.total_price }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row justify-content-end mt-4">
+        <div class="col-lg-4">
+          <div class="border rounded-3 p-3">
+            <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong>₹{{ order.subtotal }}</strong></div>
+            <div class="d-flex justify-content-between mb-2"><span>Shipping</span><strong>₹{{ order.shipping_charge }}</strong></div>
+            <div class="d-flex justify-content-between mb-2"><span>Tax</span><strong>₹{{ order.tax_amount }}</strong></div>
+            <div class="d-flex justify-content-between mb-2"><span>Discount</span><strong>₹{{ order.discount_amount }}</strong></div>
+            <div class="d-flex justify-content-between"><span>Grand total</span><strong>₹{{ order.grand_total }}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-outline-secondary">Back to order</a>
+        <a href="{% url 'orders:invoice_download' order.id %}" class="btn btn-primary">Download PDF</a>
+        <button class="btn btn-outline-primary" onclick="window.print()">Print invoice</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

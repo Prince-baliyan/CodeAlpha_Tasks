@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Notifications</h1>
+    <div class="notifications">
+        {% for notification in notifications %}
+            <div class="notification {% if not notification.is_read %}unread{% endif %}">
+                <p>{{ notification.message }}</p>
+                <div class="notification-footer">
+                    <small>{{ notification.created_at|date:"M d, Y H:i" }}</small>
+                    {% if not notification.is_read %}
+                        <a href="{% url 'mark_notification_read' pk=notification.pk %}" class="btn btn-sm">Mark as Read</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <p>No notifications.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

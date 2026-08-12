@@ -1,0 +1,13 @@
+"""
+ASGI config for core project.
+
+It exposes the ASGI callable as a module-level variable named ``application``.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/stable/howto/deployment/asgi/
+"""
+
+import os
+from core.routing import application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-6">
+      <p class="eyebrow">About Cartify</p>
+      <h1 class="h2 fw-bold">Premium shopping, thoughtfully delivered.</h1>
+      <p class="text-muted">Cartify brings together elegant design, carefully curated products, and a smooth experience from discovery to delivery.</p>
+      <a href="{% url 'shop' %}" class="btn btn-primary">Explore the store</a>
+    </div>
+    <div class="col-lg-6">
+      <div class="card-surface p-4">
+        <h3 class="h5 fw-bold">Our promise</h3>
+        <ul class="mb-0 mt-3 text-muted">
+          <li>Hand-selected products with premium quality</li>
+          <li>Transparent pricing and secure payments</li>
+          <li>Fast support and flexible return options</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

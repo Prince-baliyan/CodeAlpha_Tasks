@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Order {{ order.order_number }}</h2>
+          <p class="text-muted mb-0">Placed on {{ order.created_at|date:'M d, Y H:i' }}</p>
+        </div>
+        <span class="badge bg-primary">{{ order.get_status_display }}</span>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-8">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="{% url 'orders:tracking' order.id %}" class="btn btn-outline-primary btn-sm">View tracking</a>
+            <a href="{% url 'orders:invoice' order.id %}" class="btn btn-outline-primary btn-sm">View invoice</a>
+            {% if order.is_cancellable %}
+            <a href="{% url 'orders:order_action' order.id %}?action=cancel" class="btn btn-outline-danger btn-sm">Cancel order</a>
+            {% endif %}
+            {% if order.status == 'delivered' %}
+            <a href="{% url 'orders:order_action' order.id %}?action=return" class="btn btn-outline-warning btn-sm">Return request</a>
+            <a href="{% url 'orders:order_action' order.id %}?action=refund" class="btn btn-outline-warning btn-sm">Refund request</a>
+            {% endif %}
+          </div>
+          <h3 class="h6 fw-bold">Items</h3>
+          <ul class="list-group">
+            {% for item in order.items.all %}
+              <li class="list-group-item d-flex justify-content-between">
+                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                <span>₹{{ item.total_price }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 fw-bold">Summary</h3>
+          <div class="small text-muted">
+            <div>Subtotal: ₹{{ order.subtotal }}</div>
+            <div>Discount: ₹{{ order.discount_amount }}</div>
+            <div>Shipping: ₹{{ order.shipping_charge }}</div>
+            <div>Tax: ₹{{ order.tax_amount }}</div>
+            <div>Grand Total: ₹{{ order.grand_total }}</div>
+          </div>
+          <div class="mt-3">
+            <div class="fw-semibold">Status</div>
+            <div class="text-muted small">{{ order.get_status_display }}</div>
+          </div>
+          <div class="mt-3">
+            <div class="fw-semibold">Payment</div>
+            <div class="text-muted small">{{ order.payment_method|title }}</div>
+            <a href="{% url 'payments:payment_status' order.id %}" class="btn btn-sm btn-outline-primary mt-2">View payment status</a>
+          </div>
+          <div class="mt-3">
+            <div class="fw-semibold">Shipping</div>
+            <div class="text-muted small">{{ order.shipping_name }}<br>{{ order.shipping_address }}<br>{{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_postal_code }}</div>
+          </div>
+          <div class="mt-3">
+            <div class="fw-semibold">Tracking</div>
+            <div class="text-muted small">Tracking: {{ order.tracking_number|default:'Pending' }}</div>
+            <div class="text-muted small">Courier: {{ order.courier_name|default:'Pending' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

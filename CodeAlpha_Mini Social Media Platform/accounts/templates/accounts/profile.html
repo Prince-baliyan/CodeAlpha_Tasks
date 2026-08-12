@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/css/app.css' %}">
+    <script src="{% static 'accounts/js/social-ui.js' %}" defer></script>
+</head>
+<body>
+    <div class="page-content">
+        <div class="profile-top">
+            <nav class="navbar">
+                <div class="brand">Mini Social</div>
+                <div class="nav-links">
+                    {% if user == profile.user %}
+                        <button id="edit-profile-btn" class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.9rem;">Edit Profile</button>
+                    {% endif %}
+                    <a href="{% url 'posts:home' %}">Feed</a>
+                    <a href="{% url 'accounts:logout' %}">Logout</a>
+                </div>
+            </nav>
+        </div>
+
+        <main class="profile-wrapper">
+            <section class="profile-header">
+                <div class="profile-header-inner">
+                    <div class="profile-photo-wrap">
+                        {% if profile.profile_picture %}
+                            <img class="profile-photo" src="{{ profile.profile_picture.url }}" alt="{{ user.username }}">
+                        {% else %}
+                            <div class="profile-photo-fallback">{{ user.username|first|upper }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="profile-meta">
+                        <div class="meta-row-top">
+                            <h1 class="profile-username">{{ user.username }}</h1>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <strong>{{ post_count }}</strong>
+                                <span>Posts</span>
+                            </div>
+
+                            <button type="button" class="stat stat-button" data-followers-modal-open>
+                                <strong>{{ follower_count }}</strong>
+                                <span>Followers</span>
+                            </button>
+
+                            <button type="button" class="stat stat-button" data-following-modal-open>
+                                <strong>{{ following_count }}</strong>
+                                <span>Following</span>
+                            </button>
+                        </div>
+                        <div class="profile-bio">
+                            <p class="bio-text">{{ profile.bio|default:'Add a short bio to introduce yourself.' }}</p>
+                            {% if profile.location %}
+                                <p class="bio-location">📍 {{ profile.location }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div id="edit-profile-panel" class="edit-panel" aria-hidden="true">
+                    <form method="post" enctype="multipart/form-data" class="form-grid">
+                        {% csrf_token %}
+                        {% if form.non_field_errors %}
+                            <div class="errorlist">{{ form.non_field_errors }}</div>
+                        {% endif %}
+                        <div class="field-grid">
+                            <div class="field-group">
+                                <label for="{{ form.profile_picture.id_for_label }}">Profile picture</label>
+                                <div class="input-wrap">
+                                    <span class="icon">🖼️</span>
+                                    {{ form.profile_picture }}
+                                </div>
+                                {{ form.profile_picture.errors }}
+                            </div>
+                            <div class="field-group">
+                                <label for="{{ form.bio.id_for_label }}">Bio</label>
+                                <div class="input-wrap">
+                                    <span class="icon">✍️</span>
+                                    {{ form.bio }}
+                                </div>
+                                {{ form.bio.errors }}
+                            </div>
+                            <div class="field-group">
+                                <label for="{{ form.location.id_for_label }}">Location</label>
+                                <div class="input-wrap">
+                                    <span class="icon">📍</span>
+                                    {{ form.location }}
+                                </div>
+                                {{ form.location.errors }}
+                            </div>
+                        </div>
+                        <div class="edit-actions">
+                            <button class="btn btn-primary" type="submit">Save changes</button>
+                            <button type="button" id="cancel-edit" class="btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="profile-posts">
+                <div class="posts-grid">
+                    {% for post in user.posts.all %}
+                        <article class="post-tile">
+                            <a href="#" class="post-link">
+                                {% if post.image %}
+                                    <img src="{{ post.image.url }}" alt="post by {{ post.user.username }}" class="post-thumb">
+                                {% else %}
+                                    <div class="post-thumb empty">{{ post.content|truncatechars:60 }}</div>
+                                {% endif %}
+                            </a>
+                        </article>
+                    {% empty %}
+                        <div class="no-posts">No posts yet.</div>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <!-- Followers Modal -->
+            <div id="followers-modal" class="social-list-modal" aria-hidden="true">
+
+                <div class="social-list-backdrop" data-followers-modal-close></div>
+
+                <div class="social-list-content">
+
+                    <div class="social-list-header">
+                        <h2>Followers</h2>
+
+                        <button
+                            type="button"
+                            class="social-list-close"
+                            data-followers-modal-close>
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="social-list-body">
+
+                        {% for person in followers %}
+
+                            <div class="social-user-row">
+
+                                <div class="social-user-avatar">
+
+                                    {% if person.profile.profile_picture %}
+                                        <img
+                                            src="{{ person.profile.profile_picture.url }}"
+                                            alt="{{ person.username }}">
+                                    {% else %}
+                                        <span>
+                                            {{ person.username|first|upper }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="social-user-info">
+                                    <strong>{{ person.username }}</strong>
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <div class="social-list-empty">
+                                No followers yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Following Modal -->
+            <div id="following-modal" class="social-list-modal" aria-hidden="true">
+
+                <div class="social-list-backdrop" data-following-modal-close></div>
+
+                <div class="social-list-content">
+
+                    <div class="social-list-header">
+                        <h2>Following</h2>
+
+                        <button
+                            type="button"
+                            class="social-list-close"
+                            data-following-modal-close>
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="social-list-body">
+
+                        {% for person in following %}
+
+                            <div class="social-user-row">
+
+                                <div class="social-user-avatar">
+
+                                    {% if person.profile.profile_picture %}
+                                        <img
+                                            src="{{ person.profile.profile_picture.url }}"
+                                            alt="{{ person.username }}">
+                                    {% else %}
+                                        <span>
+                                            {{ person.username|first|upper }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="social-user-info">
+                                    <strong>{{ person.username }}</strong>
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <div class="social-list-empty">
+                                You are not following anyone yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function(){
+            const btn = document.getElementById('edit-profile-btn');
+            const panel = document.getElementById('edit-profile-panel');
+            const cancel = document.getElementById('cancel-edit');
+            if(btn && panel){
+                btn.addEventListener('click', ()=>{
+                    const hidden = panel.getAttribute('aria-hidden') === 'true';
+                    panel.setAttribute('aria-hidden', String(!hidden));
+                    panel.style.display = hidden ? 'block' : 'none';
+                    btn.textContent = hidden ? 'Close' : 'Edit Profile';
+                    if(hidden) panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+                });
+            }
+            if(cancel && panel){
+                cancel.addEventListener('click', ()=>{ panel.setAttribute('aria-hidden','true'); panel.style.display='none'; btn.textContent='Edit Profile'; });
+            }
+        })();
+    </script>
+</body>
+</html>

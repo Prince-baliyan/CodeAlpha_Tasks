@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Delete Task{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card delete-card">
+        <h1>Delete Task</h1>
+        <p>Are you sure you want to delete "{{ task.title }}"? This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'task_detail' pk=task.pk %}" class="btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

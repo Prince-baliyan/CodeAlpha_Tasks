@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | Cartify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 p-4 p-lg-5">
+        <h2 class="fw-bold mb-4">{{ title }}</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Label</label>
+              {{ form.label }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Address type</label>
+              {{ form.address_type }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Full name</label>
+              {{ form.full_name }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              {{ form.phone }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email</label>
+              {{ form.email }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address line 1</label>
+              {{ form.address_line1 }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address line 2</label>
+              {{ form.address_line2 }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">City</label>
+              {{ form.city }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">State</label>
+              {{ form.state }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Postal code</label>
+              {{ form.postal_code }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Country</label>
+              {{ form.country }}
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                {{ form.is_default }}
+                <label class="form-check-label" for="{{ form.is_default.id_for_label }}">Set as default address</label>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Save address</button>
+            <a href="{% url 'accounts:address_book' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+.btn,
+.nav-link,
+.icon-link,
+.category-card,
+.product-card,
+.benefit-card,
+.testimonial-card,
+.brand-card,
+.recently-viewed-item {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+  color: inherit;
+}
+
+.category-card:hover,
+.product-card:hover,
+.benefit-card:hover,
+.testimonial-card:hover,
+.brand-card:hover,
+.recently-viewed-item:hover {
+  transform: translateY(-8px);
+}
+
+.product-card img {
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.34), transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.ripple:active::after {
+  transform: scale(2.3);
+  opacity: 1;
+}
+
+.float-up {
+  animation: floatUp 3.2s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}

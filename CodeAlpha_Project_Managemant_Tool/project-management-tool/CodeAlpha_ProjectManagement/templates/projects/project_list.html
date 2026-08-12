@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="header-actions">
+        <h1>Projects</h1>
+        <a href="{% url 'project_create' %}" class="btn btn-primary">Create Project</a>
+    </div>
+    <div class="project-grid">
+        {% for project in projects %}
+            <div class="project-card">
+                <h3><a href="{% url 'project_detail' pk=project.pk %}">{{ project.name }}</a></h3>
+                <p>{{ project.description|truncatewords:20 }}</p>
+                <div class="project-card-meta">
+                    <span>Members: {{ project.members.count }}</span>
+                    <span>Tasks: {{ project.tasks.count }}</span>
+                </div>
+                <a href="{% url 'kanban_board' project_pk=project.pk %}" class="btn btn-primary">Kanban Board</a>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <p>No projects found. Create one to get started!</p>
+                <a href="{% url 'project_create' %}" class="btn btn-primary">Create Project</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

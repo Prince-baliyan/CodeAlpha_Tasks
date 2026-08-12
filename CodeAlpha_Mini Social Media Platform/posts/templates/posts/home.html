@@ -1,0 +1,634 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mini Social</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'accounts/css/app.css' %}?v=home-20260811"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav
+        class="navbar social-navbar"
+        aria-label="Primary navigation"
+    >
+
+        <span class="brand">
+            MINI SOCIAL
+        </span>
+
+
+        <div class="nav-links social-nav-links">
+
+            <a href="{% url 'accounts:profile' %}">
+                Profile
+            </a>
+
+            <a href="{% url 'posts:home' %}">
+                Feed
+            </a>
+
+
+            <!-- More Menu -->
+
+            <div class="more-menu">
+
+                <button
+                    type="button"
+                    class="more-button"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    More
+                    <span aria-hidden="true">⌄</span>
+                </button>
+
+
+                <div class="more-dropdown">
+
+                    <a href="{% url 'posts:create_post' %}">
+                        Create Post
+                    </a>
+
+
+                    <form
+                        method="post"
+                        action="{% url 'accounts:logout' %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Logout
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         PEOPLE SECTION
+    ========================== -->
+
+    <section
+        class="people-section"
+        aria-label="People on Mini Social"
+    >
+
+        <div
+            class="people-row"
+            aria-label="People on Mini Social"
+        >
+
+
+            <!-- CURRENT USER -->
+
+            <div class="person-chip">
+
+                <div class="story-avatar-wrap">
+
+                    {% if user.profile.profile_picture %}
+
+                        <img
+                            src="{{ user.profile.profile_picture.url }}"
+                            alt="Your profile picture"
+                            class="person-avatar"
+                        >
+
+                    {% else %}
+
+                        <div
+                            class="person-avatar avatar-letter"
+                            aria-label="{{ user.username }}"
+                        >
+                            {{ user.username|first|upper }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <span>You</span>
+
+            </div>
+
+
+
+            <!-- OTHER USERS -->
+
+            {% for person in people %}
+
+                {% if person.pk != user.pk %}
+
+                    <div class="person-chip">
+
+                        <div class="story-avatar-wrap">
+
+                            {% if person.profile.profile_picture %}
+
+                                <img
+                                    src="{{ person.profile.profile_picture.url }}"
+                                    alt="{{ person.username }}'s profile picture"
+                                    class="person-avatar"
+                                >
+
+                            {% else %}
+
+                                <div
+                                    class="person-avatar avatar-letter"
+                                    aria-label="{{ person.username }}"
+                                >
+                                    {{ person.username|first|upper }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <span>
+                            {{ person.username }}
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         POSTS
+    ========================== -->
+
+    <main
+        class="feed-list"
+        aria-label="Posts"
+    >
+
+        {% for post in posts %}
+
+            <article
+                class="feed-post"
+                data-post-id="{{ post.id }}"
+            >
+
+
+                <!-- =========================
+                     POST HEADER
+                ========================== -->
+
+                <header class="feed-post-header">
+
+
+                    <div class="post-author-info">
+
+
+                        <!-- PROFILE IMAGE -->
+
+                        {% if post.user.profile.profile_picture %}
+
+                            <img
+                                src="{{ post.user.profile.profile_picture.url }}"
+                                alt="{{ post.user.username }}'s profile picture"
+                                class="post-author-avatar"
+                            >
+
+                        {% else %}
+
+                            <div
+                                class="post-author-avatar avatar-letter"
+                                aria-label="{{ post.user.username }}"
+                            >
+                                {{ post.user.username|first|upper }}
+                            </div>
+
+                        {% endif %}
+
+
+
+                        <!-- USERNAME + FOLLOW -->
+
+                        <div class="post-author-details">
+
+                            <div class="post-author-name-row">
+
+                                <strong class="post-author-name">
+                                    {{ post.user.username }}
+                                </strong>
+
+
+                                <!-- FOLLOW BUTTON -->
+
+                                {% if post.user.pk != user.pk %}
+
+                                    {% if post.user.pk in followed_user_ids %}
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'posts:toggle_follow' post.user.id %}"
+                                            class="follow-form"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="follow-button following"
+                                            >
+                                                Following
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <form
+                                            method="post"
+                                            action="{% url 'posts:toggle_follow' post.user.id %}"
+                                            class="follow-form"
+                                        >
+
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="follow-button"
+                                            >
+                                                Follow
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         THREE DOT POST MENU
+                    ========================== -->
+
+                    <div
+                        class="post-menu-container"
+                        data-menu-container
+                    >
+
+                        <button
+                            type="button"
+                            class="post-menu-button"
+                            data-menu-toggle
+                            aria-label="Post options"
+                            aria-expanded="false"
+                        >
+                            ⋯
+                        </button>
+
+
+                        <div
+                            class="post-menu"
+                            data-menu
+                            role="menu"
+                            aria-hidden="true"
+                        >
+
+                            {% if post.user.pk == user.pk %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'posts:delete_post' post.id %}"
+                                    onsubmit="return confirm('Are you sure you want to delete this post?');"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="menu-item delete-post"
+                                    >
+                                        Delete Post
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="menu-item">
+                                    Post options
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </header>
+
+
+
+                <!-- =========================
+                     POST IMAGE
+                ========================== -->
+
+                {% if post.image %}
+
+                    <img
+                        class="feed-post-image"
+                        src="{{ post.image.url }}"
+                        alt="Post by {{ post.user.username }}"
+                    >
+
+                {% endif %}
+
+
+
+                <!-- =========================
+                     POST DESCRIPTION
+                ========================== -->
+
+                {% if post.content %}
+
+                    <div class="post-description">
+
+                        {{ post.content }}
+
+                    </div>
+
+                {% endif %}
+
+
+
+                <!-- =========================
+                     LIKE / COMMENT ACTIONS
+                ========================== -->
+
+                <div class="feed-post-actions">
+
+
+                    <!-- LIKE -->
+
+                    <form
+                        method="post"
+                        action="{% url 'posts:toggle_like' post.id %}"
+                        class="like-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            class="action-button"
+                            type="submit"
+                        >
+
+                            <span aria-hidden="true">
+                                &#9825;
+                            </span>
+
+                            Like
+
+                        </button>
+
+                    </form>
+
+
+
+                    <!-- COMMENT -->
+
+                    <button
+                        class="action-button comment-btn"
+                        type="button"
+                        data-post-id="{{ post.id }}"
+                        data-comment-url="{% url 'posts:add_comment' post.id %}"
+                    >
+
+                        <span aria-hidden="true">
+                            &#128172;
+                        </span>
+
+                        Comment
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- =========================
+                     POST COUNTS
+                ========================== -->
+
+                <p class="post-counts">
+
+                    {{ post.likes.count }} likes
+                    ·
+                    {{ post.comments.count }} comments
+
+                </p>
+
+
+
+                <!-- =========================
+                     HIDDEN COMMENTS DATA
+                ========================== -->
+
+                <div
+                    class="post-comments-data"
+                    data-post-id="{{ post.id }}"
+                    hidden
+                >
+
+                    {% for comment in post.comments.all %}
+
+                        <div class="comment-item">
+
+                            <div class="comment-content">
+
+                                <strong>
+                                    {{ comment.user.username }}
+                                </strong>
+
+                                <span>
+                                    {{ comment.content }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- DELETE ONLY OWN COMMENT -->
+
+                            {% if comment.user.pk == user.pk %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'posts:delete_comment' comment.id %}"
+                                    class="comment-delete-form"
+                                    onsubmit="return confirm('Are you sure you want to delete this comment?');"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="comment-delete-button"
+                                        aria-label="Delete comment"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="no-comments">
+                            No comments yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+
+            </article>
+
+        {% empty %}
+
+            <div class="no-posts">
+                <p>No posts available yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </main>
+
+
+
+    <!-- =========================
+         COMMENT MODAL
+    ========================== -->
+
+    <div
+        id="comment-modal"
+        class="modal"
+        aria-hidden="true"
+    >
+
+        <div class="modal-backdrop"></div>
+
+
+        <div class="modal-content">
+
+
+            <button
+                class="modal-close"
+                type="button"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <div
+                id="modal-comments-list"
+                class="modal-comments-list"
+            >
+            </div>
+
+
+            <form
+                id="modal-comment-form"
+                method="post"
+                action=""
+            >
+
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="content"
+                    placeholder="Add a comment..."
+                    required
+                >
+
+
+                <button type="submit">
+                    Post
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         COPY TOAST
+    ========================== -->
+
+    <div
+        class="copy-toast"
+        data-copy-toast
+        role="status"
+        aria-live="polite"
+    >
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        src="{% static 'accounts/js/social-ui.js' %}?v=home-20260811"
+    ></script>
+
+
+</body>
+
+</html>

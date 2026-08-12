@@ -1,0 +1,22 @@
+{% load static %}
+<article class="card product-card h-100">
+  <div class="position-relative">
+    {% if product.images.exists %}<img src="{{ product.images.first.image.url }}" class="card-img-top product-media" alt="{{ product.name }}" loading="lazy">{% elif product.image %}<img src="{{ product.image.url }}" class="card-img-top product-media" alt="{{ product.name }}" loading="lazy">{% else %}<img src="{% static 'images/featured-1.svg' %}" class="card-img-top product-media" alt="{{ product.name }}" loading="lazy">{% endif %}
+    {% if product.discount_price %}<span class="discount-badge">Save</span>{% else %}<span class="discount-badge">Featured</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="badge-soft">{{ product.category.name|default:'Featured' }}</span>
+      <span class="text-warning small"><i class="bi bi-star-fill"></i> 4.8</span>
+    </div>
+    <h3 class="h6 fw-bold mt-2">{{ product.name }}</h3>
+    <p class="text-muted small mb-3">{{ product.short_description|default:product.description }}</p>
+    <div class="d-flex justify-content-between align-items-center mt-auto">
+      <div>
+        <strong class="d-block">₹{{ product.get_sale_price }}</strong>
+        {% if product.discount_price %}<small class="text-muted text-decoration-line-through">₹{{ product.price }}</small>{% endif %}
+      </div>
+      <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-primary btn-sm">Quick view</a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Search Results | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Search</p>
+      <h2>{% if query %}Results for “{{ query }}”{% else %}Search products{% endif %}</h2>
+    </div>
+  </div>
+  <form class="row g-3 mb-4" method="get" action="{% url 'search_results' %}">
+    <div class="col-md-8">
+      <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search by product name or keyword">
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-primary w-100" type="submit">Search</button>
+    </div>
+  </form>
+  {% if not query %}
+  <div class="alert alert-light border mb-4">Try searching for a product name, category, or brand to discover more items.</div>
+  {% elif not products %}
+  <div class="alert alert-light border mb-4">No products matched your search. Try one of these suggestions:</div>
+  {% endif %}
+  {% if suggestions %}
+  <div class="mb-4">
+    {% for suggestion in suggestions %}
+    <a href="{% url 'search_results' %}?q={{ suggestion|urlencode }}" class="btn btn-outline-secondary btn-sm me-2 mb-2">{{ suggestion }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="row g-4">
+    {% if products %}
+      {% for product in products %}
+      <div class="col-sm-6 col-lg-4">
+        <article class="card product-card h-100">
+          {% if product.images.exists %}<img src="{{ product.images.first.image.url }}" class="card-img-top product-media" alt="{{ product.name }}" loading="lazy">{% else %}<img src="{% static 'images/featured-1.svg' %}" class="card-img-top product-media" alt="{{ product.name }}" loading="lazy">{% endif %}
+          <div class="card-body">
+            <h3 class="h6 fw-bold">{{ product.name }}</h3>
+            <p class="text-muted small">{{ product.short_description|default:product.description }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>₹{{ product.get_sale_price }}</strong>
+              <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-primary btn-sm">View</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12"><div class="alert alert-secondary border">No products were found. Try a broader search.</div></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

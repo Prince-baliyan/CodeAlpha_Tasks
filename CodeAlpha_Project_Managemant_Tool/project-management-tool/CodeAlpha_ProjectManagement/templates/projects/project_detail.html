@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="header-actions">
+        <h1>{{ project.name }}</h1>
+        <div class="header-buttons">
+            <a href="{% url 'project_update' pk=project.pk %}" class="btn">Edit</a>
+            <a href="{% url 'kanban_board' project_pk=project.pk %}" class="btn btn-primary">Kanban Board</a>
+        </div>
+    </div>
+    <p class="project-description">{{ project.description }}</p>
+    
+    <div class="card">
+        <h2>Members</h2>
+        <ul class="member-list">
+            {% for member in project.members.all %}
+                <li>
+                    {{ member.user.username }} <span class="role-badge">{{ member.role }}</span>
+                    {% if member.role != 'owner' and member.user != request.user %}
+                        <form method="post" action="{% url 'remove_member' pk=project.pk user_id=member.user.pk %}" style="display:inline;" onsubmit="return confirm('Remove this member?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="card">
+        <h2>Add Member</h2>
+        <form method="post" action="{% url 'add_member' pk=project.pk %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" placeholder="Username" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Member</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

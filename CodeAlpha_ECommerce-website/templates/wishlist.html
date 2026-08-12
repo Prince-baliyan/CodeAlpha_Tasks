@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Wishlist | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Wishlist</p>
+      <h2>Saved for later</h2>
+    </div>
+  </div>
+  {% if wishlist and wishlist.items.exists %}
+  <div class="row g-4">
+    {% for item in wishlist.items.all %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card-surface p-4 h-100">
+        {% if item.product.images.exists %}
+        <img src="{{ item.product.images.first.image.url }}" class="mb-3 rounded-4 product-media" alt="{{ item.product.name }}" style="height:220px;object-fit:cover;" loading="lazy">
+        {% elif item.product.image %}
+        <img src="{{ item.product.image.url }}" class="mb-3 rounded-4 product-media" alt="{{ item.product.name }}" style="height:220px;object-fit:cover;" loading="lazy">
+        {% else %}
+        <img src="{% static 'images/featured-1.svg' %}" class="mb-3 rounded-4 product-media" alt="{{ item.product.name }}" style="height:220px;object-fit:cover;" loading="lazy">
+        {% endif %}
+        <h3 class="h6 fw-bold">{{ item.product.name }}</h3>
+        <p class="text-muted small">{{ item.product.short_description|default:item.product.description }}</p>
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <span class="fw-semibold">₹{{ item.product.get_sale_price }}</span>
+          <a href="{% url 'wishlist:remove_from_wishlist' item.product.id %}" class="btn btn-outline-danger btn-sm">Remove</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% include 'components/empty_state.html' %}
+  {% endif %}
+</section>
+{% endblock %}

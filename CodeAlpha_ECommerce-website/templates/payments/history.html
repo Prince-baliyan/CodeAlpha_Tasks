@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <h2 class="h4 fw-bold mb-4">Payment History</h2>
+      {% if payments %}
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Status</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Transaction</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for payment in payments %}
+            <tr>
+              <td>{{ payment.order.order_number }}</td>
+              <td><span class="badge text-bg-primary">{{ payment.get_status_display }}</span></td>
+              <td>{{ payment.get_payment_method_display }}</td>
+              <td>₹{{ payment.amount }}</td>
+              <td>{{ payment.transaction_id|default:'Pending' }}</td>
+              <td>{{ payment.created_at|date:'M d, Y' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-muted mb-0">You have no payment history yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | Cartify{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 p-4 p-lg-5">
+        <h2 class="fw-bold mb-4">Edit Profile</h2>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Profile picture</label>
+              {{ form.profile_picture }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of birth</label>
+              {{ form.date_of_birth }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address</label>
+              {{ form.address }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">City</label>
+              {{ form.city }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">State</label>
+              {{ form.state }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Country</label>
+              {{ form.country }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Postal code</label>
+              {{ form.postal_code }}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary mt-4">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

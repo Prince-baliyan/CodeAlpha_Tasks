@@ -1,0 +1,2540 @@
+:root {
+    --bg: #07111f;
+    --bg-2: #12233d;
+    --card: rgba(255, 255, 255, 0.12);
+    --card-strong: rgba(255, 255, 255, 0.18);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #55c2ff;
+    --accent-2: #7c4dff;
+    --danger: #ff6b6b;
+    --border: rgba(255, 255, 255, 0.16);
+    --shadow: 0 20px 45px rgba(2, 8, 23, 0.25);
+    --main-content-width: 1530px;
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.page-content {
+    width: min(var(--main-content-width), 100%);
+    margin: 20px auto 80px;
+    padding: 0 16px;
+}
+
+
+/* =========================================================
+   PAGE SHELL
+========================================================= */
+
+.page-shell {
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/*
+   CREATE POST PAGE:
+   Navbar is fixed at the top, so keep the create-post
+   card below it instead of letting the navbar cover it.
+*/
+body.create-page .page-shell {
+    padding-top: 88px !important;
+}
+
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.auth-card,
+.glass-card,
+.profile-card,
+.composer-card {
+    width: min(100%, 760px);
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.auth-card {
+    padding: 32px;
+    margin-top: 50px;
+    width: min(100%, 460px);
+}
+
+.glass-card {
+    padding: 24px;
+    margin-top: 12px;
+}
+
+.profile-card,
+.composer-card {
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    margin: 0 0 20px 0;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.brand,
+.brand-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--text);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   IMPORTANT NAVBAR TOP FIX
+========================================================= */
+
+/*
+   Navbar ko page ke bilkul top par rakha gaya hai.
+   Extra top gap remove kiya gaya hai.
+*/
+
+.social-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 3000 !important;
+
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
+
+/*
+   Agar navbar ki class sirf .navbar hai,
+   tab bhi top gap nahi aayega.
+*/
+
+body:not(.create-page) > .navbar,
+body:not(.create-page) .navbar {
+    position: relative;
+    top: 0;
+    margin-top: 0 !important;
+}
+
+
+/*
+   Profile page ke navbar ko top se 0 rakho.
+*/
+
+body:not(.create-page) .social-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+}
+
+/*
+   PROFILE / NORMAL PAGES:
+   Remove unwanted space above the navbar.
+   Keep the existing navbar design and width.
+*/
+body:not(.create-page) .page-shell {
+    padding-top: 0 !important;
+}
+
+body:not(.create-page) .page-content {
+    margin-top: 0 !important;
+}
+
+body:not(.create-page) .navbar {
+    margin-top: 0 !important;
+}
+
+
+/* =========================================================
+   MORE DROPDOWN
+========================================================= */
+
+.more-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.more-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.more-button:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.more-button span {
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.more-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 170px;
+    padding: 7px;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    background: rgba(18, 35, 61, 0.98);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 4000;
+}
+
+.more-menu.is-open .more-dropdown,
+.more-menu:focus-within .more-dropdown {
+    display: flex;
+}
+
+.more-dropdown a,
+.more-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.more-dropdown a:hover,
+.more-dropdown button:hover {
+    background: rgba(255, 255, 255, 0.10);
+    text-decoration: none;
+}
+
+.more-dropdown form {
+    width: 100%;
+    margin: 0;
+}
+
+.more-dropdown form button {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   OLD SOCIAL MENU SUPPORT
+========================================================= */
+
+.social-menu-container {
+    position: relative;
+}
+
+.more-menu-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.more-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.social-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--bg-2);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    min-width: 180px;
+    z-index: 4000;
+}
+
+.social-menu.is-open {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   MENU ITEMS
+========================================================= */
+
+.menu-item {
+    padding: 10px 14px;
+    color: var(--text);
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    width: 100%;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+}
+
+.menu-item.delete-post {
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.hero-title {
+    font-size: 2rem;
+    margin: 0 0 8px;
+}
+
+.hero-subtitle {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.form-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-group label {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.input-wrap .icon {
+    font-size: 1rem;
+}
+
+.input-wrap input,
+.input-wrap textarea,
+.input-wrap select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+}
+
+.input-wrap textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        var(--accent-2) 100%
+    );
+}
+
+.btn-secondary {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.messages {
+    margin-bottom: 16px;
+}
+
+.messages p,
+.messages ul {
+    margin: 8px 0;
+    color: var(--muted);
+}
+
+.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+.help-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   META
+========================================================= */
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.meta-pill {
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   GENERIC POST CARD
+========================================================= */
+
+.post-card {
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(2, 8, 23, 0.16);
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 12px 0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.post-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   CREATE POST
+========================================================= */
+
+.create-post-card {
+    width: 100%;
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin: 20px auto;
+}
+
+.preview-container {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.preview-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================================================
+   AVATARS
+========================================================= */
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.avatar-fallback {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        var(--accent-2) 100%
+    );
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.avatar-letter {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+
+/* =========================================================
+   PROFILE LAYOUT
+========================================================= */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* =========================================================
+   PEOPLE SECTION
+========================================================= */
+
+.people-section {
+    padding: 12px 0 10px;
+    margin: 0 0 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.people-section .section-label {
+    display: none;
+}
+
+.people-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 70px 16px 10px;
+    scrollbar-width: none;
+    max-width: 100%;
+}
+
+.people-row::-webkit-scrollbar {
+    display: none;
+}
+
+.person-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    flex: 0 0 68px;
+    gap: 4px;
+    text-align: center;
+}
+
+.story-avatar-wrap {
+    width: 60px;
+    height: 60px;
+    padding: 2px;
+    border-radius: 50%;
+    background: linear-gradient(
+        45deg,
+        #f09433 0%,
+        #e6683c 25%,
+        #dc2743 50%,
+        #cc2366 75%,
+        #bc1888 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.person-avatar {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.person-avatar.avatar-letter {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.person-chip span {
+    font-size: 0.7rem;
+    color: var(--text);
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   HOME FEED
+========================================================= */
+
+.feed-page-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: auto;
+    padding-top: 78px;
+}
+
+.feed-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: visible;
+}
+
+.feed-post {
+    width: 100%;
+    margin: 0 0 18px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    overflow: visible;
+}
+
+.feed-post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    position: relative;
+    min-height: 64px;
+}
+
+.post-author-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.post-author-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    flex: 0 0 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.post-author-avatar.avatar-letter {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.post-author-details {
+    min-width: 0;
+}
+
+.post-author-name {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   POST MENU
+========================================================= */
+
+.post-menu-container {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.post-menu-button {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.post-menu-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.post-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 150px;
+    padding: 6px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 1100;
+}
+
+.post-menu.is-open {
+    display: block;
+}
+
+.post-menu form {
+    margin: 0;
+}
+
+.post-menu .menu-item {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.post-menu .menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.post-menu .delete-post {
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   POST IMAGE
+========================================================= */
+
+.feed-post-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+    background: var(--bg);
+}
+
+
+/* =========================================================
+   POST DESCRIPTION
+========================================================= */
+
+.post-description {
+    display: block;
+    width: 100%;
+    padding: 10px 14px 4px;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.post-description strong {
+    color: var(--text);
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.post-description span {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   POST ACTIONS
+========================================================= */
+
+.feed-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.like-form {
+    margin: 0;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease;
+}
+
+.action-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.comment-btn {
+    color: var(--text);
+}
+
+.post-counts {
+    margin: 10px 0 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   CAPTION TEXTAREA
+========================================================= */
+
+.caption-textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-height: 120px;
+    padding: 10px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.caption-textarea::placeholder {
+    color: var(--muted);
+}
+
+.caption-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+
+/*=========================================================
+   COMMENT MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    z-index: 5000;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.modal.is-open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    width: min(520px, calc(100% - 32px));
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.modal-close {
+    align-self: flex-end;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.modal-comments-list {
+    flex: 1;
+    min-height: 80px;
+    max-height: 45vh;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    padding: 4px;
+}
+
+.modal-comments-list p {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+.modal-comments-list p strong {
+    color: var(--accent);
+}
+
+.no-comments {
+    color: var(--muted);
+}
+
+#modal-comment-form {
+    display: flex;
+    gap: 10px;
+}
+
+#modal-comment-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    outline: none;
+}
+
+#modal-comment-form input::placeholder {
+    color: var(--muted);
+}
+
+#modal-comment-form input:focus {
+    border-color: var(--accent);
+}
+
+#modal-comment-form button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-2)
+    );
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-header {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.02),
+        rgba(255, 255, 255, 0.01)
+    );
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.profile-header-inner {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.profile-photo-wrap {
+    flex: 0 0 auto;
+}
+
+.profile-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(2, 8, 23, 0.35);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-photo-fallback {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-2)
+    );
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.profile-meta {
+    flex: 1 1 auto;
+}
+
+.meta-row-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-username {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 0.02em;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 18px;
+    margin: 12px 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--muted);
+}
+
+.stat strong {
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.profile-bio {
+    color: var(--muted);
+    max-width: 800px;
+}
+
+.bio-text {
+    margin: 6px 0 0;
+}
+
+.bio-location {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.edit-panel {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.field-grid .field-group {
+    margin: 0;
+}
+
+.edit-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+}
+
+.profile-posts {
+    margin-top: 8px;
+}
+
+.posts-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.post-tile {
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 6px 20px rgba(2, 8, 23, 0.18);
+}
+
+.post-link {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.post-thumb {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition:
+        transform 0.22s ease,
+        filter 0.22s ease;
+}
+
+.post-thumb.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    min-height: 120px;
+}
+
+.post-tile:hover .post-thumb {
+    transform: scale(1.03);
+    filter: brightness(1.03);
+}
+
+.no-posts {
+    color: var(--muted);
+    padding: 22px 12px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   COPY TOAST
+========================================================= */
+
+.copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(18, 35, 61, 0.96);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+    z-index: 6000;
+}
+
+.copy-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-photo {
+        width: 128px;
+        height: 128px;
+    }
+
+    .profile-photo-fallback {
+        width: 128px;
+        height: 128px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .auth-card {
+        padding: 24px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 12px 14px;
+    }
+
+    .social-navbar {
+        gap: 8px;
+    }
+
+    .nav-links {
+        gap: 6px;
+    }
+
+    .nav-links a {
+        padding: 7px 9px;
+    }
+
+    .more-button {
+        padding: 7px 12px;
+    }
+
+    .page-shell {
+        padding: 16px 12px 32px;
+    }
+
+    .feed-page-shell {
+        padding-top: 70px;
+    }
+
+    .feed-post-header {
+        padding: 10px 8px;
+    }
+
+    .feed-post-image {
+        max-height: 520px;
+    }
+}
+
+
+@media (max-width: 640px) {
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-photo-fallback {
+        width: 120px;
+        height: 120px;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: calc(100% - 20px);
+        padding: 15px;
+    }
+
+    #modal-comment-form {
+        flex-direction: column;
+    }
+
+    #modal-comment-form button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   FINAL FIX — FULL WIDTH CREATE POST
+   ========================================================= */
+
+/* -------------------------
+   FIXED NAVBAR
+   ------------------------- */
+
+.social-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    height: 68px !important;
+    min-height: 68px !important;
+
+    margin: 0 !important;
+    padding: 14px 20px !important;
+
+    z-index: 9999 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+}
+
+
+/* -------------------------
+   CREATE POST PAGE
+   ------------------------- */
+
+/*
+   Remove the old 1200px page-content limit on Create Post.
+   This allows the card to use the complete viewport width,
+   just like the navbar.
+*/
+body.create-page .page-shell {
+    width: 100vw !important;
+    max-width: none !important;
+
+    min-height: 100vh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+
+    box-sizing: border-box !important;
+}
+
+
+body.create-page .page-content {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* -------------------------
+   CREATE POST CONTAINER
+   ------------------------- */
+
+/*
+   Same width as navbar.
+   Height grows according to viewport width.
+*/
+body.create-page .create-post-card {
+    width: 98vw !important;
+    max-width: none !important;
+
+    /*
+       Navbar = 68px.
+       28vw gives a width-based responsive height.
+       clamp() prevents it becoming too small or too large.
+    */
+    min-height: clamp(
+        360px,
+        28vw,
+        520px
+    ) !important;
+
+    height: auto !important;
+
+    margin: 88px 6px 24px !important;
+    padding: clamp(24px, 3vw, 42px) !important;
+
+    box-sizing: border-box !important;
+
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 24px !important;
+
+    box-shadow: var(--shadow) !important;
+
+    overflow: visible !important;
+}
+
+
+/* -------------------------
+   FORM
+   ------------------------- */
+
+body.create-page .create-post-card form {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* -------------------------
+   TITLE
+   ------------------------- */
+
+body.create-page .create-post-card h1 {
+    margin-top: 0 !important;
+    margin-bottom: 24px !important;
+
+    color: var(--text) !important;
+
+    font-size: clamp(1.8rem, 2.2vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+}
+
+
+/* -------------------------
+   CAPTION
+   ------------------------- */
+
+body.create-page .create-post-card textarea,
+body.create-page .create-post-card .caption-textarea {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: clamp(150px, 16vw, 240px) !important;
+    height: clamp(150px, 16vw, 240px) !important;
+
+    margin: 8px 0 0 !important;
+    padding: 14px 16px !important;
+
+    box-sizing: border-box !important;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--text) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 12px !important;
+
+    outline: none !important;
+    resize: vertical !important;
+
+    font-family: inherit !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+}
+
+
+body.create-page .create-post-card textarea::placeholder,
+body.create-page .create-post-card .caption-textarea::placeholder {
+    color: #8b95a7 !important;
+    opacity: 1 !important;
+}
+
+
+body.create-page .create-post-card textarea:focus,
+body.create-page .create-post-card .caption-textarea:focus {
+    border-color: var(--accent) !important;
+}
+
+
+/* -------------------------
+   UPLOAD + BUTTON ROW
+   ------------------------- */
+
+body.create-page .create-post-card .upload-row {
+    width: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+
+    margin-top: 14px !important;
+}
+
+
+/* -------------------------
+   FILE INPUT
+   ------------------------- */
+
+body.create-page .create-post-card input[type="file"] {
+    max-width: 100% !important;
+
+    color: var(--text) !important;
+    background: transparent !important;
+
+    border: none !important;
+    padding: 0 !important;
+
+    font-family: inherit !important;
+}
+
+
+body.create-page .create-post-card input[type="file"]::file-selector-button {
+    padding: 8px 14px !important;
+    margin-right: 8px !important;
+
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--text) !important;
+
+    cursor: pointer !important;
+}
+
+
+/* -------------------------
+   PUBLISH BUTTON
+   ------------------------- */
+
+body.create-page .create-post-card .btn-primary,
+body.create-page .create-post-card button[type="submit"] {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 11px 24px !important;
+
+    margin-top: 20px;
+
+    margin-bottom: 20px;
+
+    border: none !important;
+    border-radius: 999px !important;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent-2),
+        #8a5cf6
+    ) !important;
+
+    color: #ffffff !important;
+
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease !important;
+}
+
+
+body.create-page .create-post-card button[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    opacity: 0.95 !important;
+}
+
+
+/* -------------------------
+   BACK TO FEED
+   ------------------------- */
+
+body.create-page .create-post-card a {
+    color: #4da3ff !important;
+}
+
+
+/* -------------------------
+   HIDE PREVIEW
+   ------------------------- */
+
+body.create-page .preview-container,
+body.create-page .preview-container img,
+body.create-page .image-preview,
+body.create-page .upload-preview,
+body.create-page #image-preview,
+body.create-page #preview-image {
+    display: none !important;
+}
+
+
+/* =========================================================
+   PROFILE — KEEP FULL CONTENT WIDTH
+   ========================================================= */
+.profile-layout {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* PROFILE PAGE - FULL SCREEN WIDTH */
+.page-content:has(.profile-layout) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+}
+
+
+
+.profile-header,
+.profile-posts,
+.posts-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+
+.page-shell:has(.profile-layout) {
+    padding-top: 84px !important;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .social-navbar {
+        height: 64px !important;
+        min-height: 64px !important;
+    }
+
+    body.create-page .create-post-card {
+        margin-top: 82px !important;
+
+        min-height: clamp(
+            360px,
+            42vw,
+            500px
+        ) !important;
+
+        padding: 28px !important;
+    }
+
+    body.create-page .create-post-card textarea,
+    body.create-page .create-post-card .caption-textarea {
+        min-height: 180px !important;
+        height: 180px !important;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .social-navbar {
+        height: 60px !important;
+        min-height: 60px !important;
+    }
+
+    body.create-page .create-post-card {
+        width: 100vw !important;
+        max-width: none !important;
+
+        margin-top: 76px !important;
+
+        min-height: 420px !important;
+
+        padding: 22px !important;
+
+        border-radius: 18px !important;
+    }
+
+    body.create-page .create-post-card h1 {
+        font-size: 1.75rem !important;
+        margin-bottom: 20px !important;
+    }
+
+    body.create-page .create-post-card textarea,
+    body.create-page .create-post-card .caption-textarea {
+        min-height: 170px !important;
+        height: 170px !important;
+    }
+
+    body.create-page .create-post-card .upload-row {
+        align-items: flex-start !important;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    body.create-page .create-post-card {
+        margin-top: 72px !important;
+        padding: 18px !important;
+    }
+
+    body.create-page .create-post-card textarea,
+    body.create-page .create-post-card .caption-textarea {
+        min-height: 155px !important;
+        height: 155px !important;
+    }
+
+    body.create-page .create-post-card button[type="submit"] {
+        width: 100% !important;
+        margin-top: 6px !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL SAFETY
+   ========================================================= */
+
+body.create-page .create-post-card *,
+body.create-page .create-post-card *::before,
+body.create-page .create-post-card *::after {
+    box-sizing: border-box;
+}
+
+body.create-page .create-post-card img {
+    max-width: 100%;
+}
+
+
+
+
+/* =========================================================
+   FOLLOW BUTTON
+   Username + Follow button same row
+========================================================= */
+
+.post-author-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.post-author-details {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.follow-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    flex: 0 0 auto;
+}
+
+.follow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 72px;
+    height: 32px;
+
+    padding: 5px 14px;
+
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+
+    background: transparent;
+    color: var(--accent);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    line-height: 1;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.follow-button:hover {
+    background: var(--accent);
+    color: #07111f;
+
+    border-color: var(--accent);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 16px rgba(85, 194, 255, 0.25);
+}
+
+.follow-button:active {
+    transform: translateY(0);
+}
+
+
+/* Following state */
+
+.follow-button.following {
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--text);
+
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.follow-button.following:hover {
+    background: rgba(255, 107, 107, 0.12);
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+
+    box-shadow:
+        0 6px 16px rgba(255, 107, 107, 0.18);
+}
+
+
+/* =========================================================
+   COMMENTS
+========================================================= */
+
+.comment-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.comment-item:hover {
+    background: rgba(255, 255, 255, 0.09);
+
+    border-color: rgba(255, 255, 255, 0.13);
+}
+
+
+/* Comment username + text */
+
+.comment-content {
+    display: flex;
+    align-items: baseline;
+
+    gap: 7px;
+
+    min-width: 0;
+    flex: 1 1 auto;
+
+    overflow-wrap: anywhere;
+}
+
+.comment-content strong {
+    flex: 0 0 auto;
+
+    color: var(--accent);
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.comment-content span {
+    min-width: 0;
+
+    color: var(--text);
+
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   COMMENT DELETE BUTTON
+========================================================= */
+
+.comment-delete-form {
+    display: inline-flex;
+
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 auto;
+}
+
+.comment-delete-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 62px;
+    height: 30px;
+
+    padding: 5px 11px;
+
+    border: 1px solid rgba(255, 107, 107, 0.45);
+
+    border-radius: 999px;
+
+    background: rgba(255, 107, 107, 0.08);
+
+    color: var(--danger);
+
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.comment-delete-button:hover {
+    background: var(--danger);
+
+    border-color: var(--danger);
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(255, 107, 107, 0.22);
+}
+
+.comment-delete-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   COMMENT MODAL
+========================================================= */
+
+.modal-comments-list .comment-item {
+    margin-bottom: 8px;
+}
+
+.modal-comments-list .comment-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+
+    .post-author-name-row {
+        gap: 7px;
+    }
+
+    .post-author-name {
+        max-width: 130px;
+    }
+
+    .follow-button {
+        min-width: 65px;
+
+        height: 30px;
+
+        padding: 5px 11px;
+
+        font-size: 0.76rem;
+    }
+
+    .comment-item {
+        align-items: flex-start;
+
+        gap: 8px;
+
+        padding: 9px 10px;
+    }
+
+    .comment-content {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 2px;
+    }
+
+    .comment-content strong {
+        font-size: 0.82rem;
+    }
+
+    .comment-content span {
+        font-size: 0.86rem;
+    }
+
+    .comment-delete-button {
+        min-width: 58px;
+
+        height: 28px;
+
+        padding: 4px 9px;
+
+        font-size: 0.72rem;
+    }
+}
+
+
+
+
+
+/* =========================================================
+   FOLLOWERS / FOLLOWING MODAL
+========================================================= */
+
+.stat-button {
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.stat-button:hover {
+    opacity: 0.8;
+}
+
+
+/* Modal Background */
+.social-list-modal {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+.social-list-modal.is-open {
+    display: flex;
+}
+
+
+/* Dark Overlay */
+.social-list-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(2, 8, 23, 0.72);
+    backdrop-filter: blur(6px);
+}
+
+
+/* Popup */
+.social-list-content {
+    position: relative;
+
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(600px, calc(100vh - 60px));
+
+    background: #12233d;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Popup Header */
+.social-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/* Followers / Following Heading */
+.social-list-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #f8fafc;
+}
+
+
+/* Close Button */
+.social-list-close {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #f8fafc;
+
+    border-radius: 50%;
+
+    font-size: 26px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.social-list-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05);
+}
+
+
+/* User List */
+.social-list-body {
+    overflow-y: auto;
+
+    padding: 8px 0;
+
+    background: #12233d;
+}
+
+
+/* User Row */
+.social-user-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 18px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.social-user-row:last-child {
+    border-bottom: none;
+}
+
+.social-user-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* User Avatar */
+.social-user-avatar {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #f8fafc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* Profile Image */
+.social-user-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* Username */
+.social-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.social-user-info strong {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #f8fafc;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Empty Message */
+.social-list-empty {
+    text-align: center;
+
+    padding: 45px 20px;
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+}
+
+
+/* Prevent background scrolling */
+body.social-modal-open {
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .social-list-content {
+        width: calc(100vw - 24px);
+
+        max-height: calc(100vh - 40px);
+
+        border-radius: 16px;
+    }
+
+    .social-list-header {
+        padding: 15px 16px;
+    }
+
+    .social-user-row {
+        padding: 11px 15px;
+    }
+
+    .social-user-avatar {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .social-list-header h2 {
+        font-size: 18px;
+    }
+}

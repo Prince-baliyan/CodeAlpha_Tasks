@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="card-surface p-5 text-center">
+    <p class="eyebrow">500</p>
+    <h1 class="h2 fw-bold">Something went wrong on our side.</h1>
+    <p class="text-muted">We’re looking into it now. Please try again shortly or return to the home page.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Back to safety</a>
+  </div>
+</section>
+{% endblock %}

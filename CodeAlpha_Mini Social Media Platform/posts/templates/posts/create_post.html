@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post · Mini Social</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/css/app.css' %}?v=create-post-20260809">
+</head>
+<body class="create-page">
+    <div class="page-content">
+        <nav class="navbar social-navbar" aria-label="Primary navigation">
+            <span class="brand">Mini Social</span>
+            <div class="nav-links social-nav-links">
+                <a href="{% url 'accounts:profile' %}">Profile</a>
+                <a href="{% url 'posts:home' %}">Feed</a>
+            </div>
+
+        </nav>
+        <main class="create-post-card" aria-labelledby="create-post-title">
+            <h1 id="create-post-title">Create Post</h1>
+            <form method="post" enctype="multipart/form-data" class="composer-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="postContent" style="display: block; margin-bottom: 8px; font-size: 0.92rem; color: var(--muted);">Write a caption</label>
+                    <textarea id="postContent" class="caption-textarea" name="content" rows="5" placeholder="Write a caption..."></textarea>
+                </div>
+                <div id="previewBox" class="preview-container" hidden>
+                    <img id="previewImage" alt="Selected image preview">
+                    <button class="preview-remove" type="button" data-preview-clear aria-label="Remove selected image">&times;</button>
+                </div>
+                <div class="composer-footer">
+                    <label class="upload-control" for="imageUpload"><span aria-hidden="true">&#128247;</span> Add photo</label>
+                    <input id="imageUpload" type="file" name="image" accept="image/*" data-image-input data-preview-target="previewBox" data-preview-image="previewImage">
+                    <button class="btn btn-primary" type="submit">Publish</button>
+                </div>
+            </form>
+            <a class="back-to-feed" href="{% url 'posts:home' %}">Back to Feed</a>
+        </main>
+    </div>
+    <div class="copy-toast" data-copy-toast role="status" aria-live="polite"></div>
+    <script src="{% static 'accounts/js/social-ui.js' %}?v=create-post-20260809"></script>
+</body>
+</html>

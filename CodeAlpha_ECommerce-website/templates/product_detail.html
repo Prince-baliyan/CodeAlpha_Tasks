@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Cartify{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="row g-5 align-items-start">
+    <div class="col-lg-6">
+      <div class="card-surface p-3 p-lg-4">
+        {% with gallery_images=product.images.all %}
+        {% if gallery_images|length %}
+        <div class="product-gallery">
+          <div class="main-image-wrapper">
+            {% if product.image %}<img id="main-product-image" src="{{ product.image.url }}" class="img-fluid rounded-4" alt="{{ product.name }}">{% else %}<img id="main-product-image" src="{{ gallery_images.0.image.url }}" class="img-fluid rounded-4" alt="{{ product.name }}">{% endif %}
+          </div>
+          <div class="thumbnail-row mt-3">
+            {% if product.image %}
+            <button type="button" class="product-thumb active" data-image="{{ product.image.url }}" aria-label="Primary image"><img src="{{ product.image.url }}" alt="{{ product.name }}"></button>
+            {% endif %}
+            {% for image in gallery_images %}
+            <button type="button" class="product-thumb{% if not product.image and forloop.first %} active{% endif %}" data-image="{{ image.image.url }}" aria-label="Product image {{ forloop.counter }}"><img src="{{ image.image.url }}" alt="{{ product.name }} {{ forloop.counter }}"></button>
+            {% endfor %}
+            {% if not product.image and not gallery_images|length %}
+            <button type="button" class="product-thumb active" data-image="{% static 'images/featured-1.svg' %}" aria-label="Placeholder image"><img src="{% static 'images/featured-1.svg' %}" alt="{{ product.name }}"></button>
+            {% endif %}
+          </div>
+        </div>
+        {% else %}
+        {% if product.image %}<img src="{{ product.image.url }}" class="img-fluid rounded-4" alt="{{ product.name }}">{% else %}<img src="{% static 'images/featured-1.svg' %}" class="img-fluid rounded-4" alt="{{ product.name }}">{% endif %}
+        {% endif %}
+        {% endwith %}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <p class="eyebrow">Product</p>
+      <h1 class="h2 fw-bold">{{ product.name }}</h1>
+      <p class="text-muted">{{ product.description }}</p>
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="badge-soft">{{ product.category.name|default:'Featured' }}</span>
+        <span class="text-warning"><i class="bi bi-star-fill"></i> {{ average_rating|default:'4.8' }}</span>
+        <span class="text-muted small">{{ review_count|default:0 }} reviews</span>
+      </div>
+      <div class="d-flex align-items-center gap-2 mb-3">
+        {% for star in '12345' %}
+        <i class="bi bi-star-fill text-warning"></i>
+        {% endfor %}
+      </div>
+      <div class="price-stack mb-4">
+        {% if product.discount_price %}
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="text-decoration-line-through text-muted fs-5">₹{{ product.price }}</span>
+          <span class="text-danger fw-bold fs-3">₹{{ product.get_sale_price }}</span>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 text-muted small">
+          <span>You save ₹{{ product.price|floatformat:0 }} </span>
+          <span class="badge-soft">{% widthratio product.price product.get_sale_price 100 %}% off</span>
+        </div>
+        {% else %}
+        <h2 class="h3 fw-bold mb-0">₹{{ product.get_sale_price }}</h2>
+        {% endif %}
+        <div class="text-muted mt-2">Free shipping & 30-day returns</div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-primary" href="{% url 'cart:add_to_cart' product.id %}">Add to cart</a>
+        <a class="btn btn-outline-primary" href="{% url 'cart:buy_now' product.id %}">Buy now</a>
+        <a class="btn btn-outline-primary" href="{% url 'wishlist:add_to_wishlist' product.id %}">Add to wishlist</a>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button type="button" class="btn btn-outline-primary btn-sm share-trigger" data-share-url="{{ request.build_absolute_uri }}" data-share-title="{{ product.name }}">Share</button>
+      </div>
+      <div class="card-surface p-4">
+        <h3 class="h6 fw-bold">Highlights</h3>
+        <ul class="mb-0 mt-3 text-muted">
+          <li>Premium materials and elegant finish</li>
+          <li>Fast delivery with protective packaging</li>
+          <li>Secure checkout and return-ready support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Reviews</p>
+        <h2>What customers are saying</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'submit_review' product.id %}" class="card-surface p-4" novalidate>
+          {% csrf_token %}
+          <h3 class="h6 fw-bold mb-3">Leave a review</h3>
+          {% if form.errors %}
+          <div class="alert alert-secondary border mb-3">
+            Please correct the highlighted fields below.
+          </div>
+          {% endif %}
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Rating</label>
+              {{ form.rating }}
+              {% if form.rating.errors %}<div class="text-danger small mt-2">{{ form.rating.errors|join:' ' }}</div>{% endif %}
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Title</label>
+              {{ form.title }}
+              {% if form.title.errors %}<div class="text-danger small mt-2">{{ form.title.errors|join:' ' }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Comment</label>
+              {{ form.comment }}
+              {% if form.comment.errors %}<div class="text-danger small mt-2">{{ form.comment.errors|join:' ' }}</div>{% endif %}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary mt-3">Submit review</button>
+        </form>
+        {% else %}
+        <div class="alert alert-secondary border">Please <a href="{% url 'accounts:login' %}">log in</a> to leave a review.</div>
+        {% endif %}
+      </div>
+      <div class="col-lg-5">
+        <div class="card-surface p-4">
+          <h3 class="h6 fw-bold">Recent feedback</h3>
+          {% for review in reviews %}
+          <div class="border-bottom py-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong>{{ review.user.username }}</strong>
+              <span class="text-warning small">{% for _ in review.stars %}<i class="bi bi-star-fill"></i>{% endfor %}</span>
+            </div>
+            {% if review.title %}<div class="fw-semibold mt-2">{{ review.title }}</div>{% endif %}
+            <p class="text-muted small mb-0">{{ review.comment }}</p>
+            <div class="text-muted small mt-2">{{ review.created_at|date:'M d, Y' }}</div>
+          </div>
+          {% empty %}
+          <p class="text-muted mb-0">No reviews yet. Be the first to leave one.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Related</p>
+        <h2>Complete your setup</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for item in related_products %}
+      <div class="col-sm-6 col-lg-4">
+        <article class="card product-card h-100">
+          {% if item.image %}<img src="{{ item.image.url }}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% elif item.images.exists %}<img src="{{ item.images.first.image.url }}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% else %}<img src="{% static 'images/featured-1.svg' %}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% endif %}
+          <div class="card-body">
+            <h3 class="h6 fw-bold">{{ item.name }}</h3>
+            <p class="text-muted small">{{ item.short_description|default:item.description }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>₹{{ item.get_sale_price }}</strong>
+              <a href="{% url 'product_detail' item.slug %}" class="btn btn-outline-primary btn-sm">Explore</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if recently_viewed %}
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recently viewed</p>
+        <h2>Pick up where you left off</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for item in recently_viewed %}
+      <div class="col-sm-6 col-lg-3">
+        <article class="card product-card h-100">
+          {% if item.image %}<img src="{{ item.image.url }}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% elif item.images.exists %}<img src="{{ item.images.first.image.url }}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% else %}<img src="{% static 'images/featured-1.svg' %}" class="card-img-top product-media" alt="{{ item.name }}" loading="lazy">{% endif %}
+          <div class="card-body">
+            <h3 class="h6 fw-bold">{{ item.name }}</h3>
+            <p class="text-muted small">{{ item.short_description|default:item.description }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <strong>₹{{ item.get_sale_price }}</strong>
+              <a href="{% url 'product_detail' item.slug %}" class="btn btn-outline-primary btn-sm">View</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
